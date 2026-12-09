@@ -17,10 +17,24 @@ PostgreSQL database.
    pnpm dev
    ```
 
+   I you also have in the same folder the backend part [`gym-backend`](https://github.com/cargarn/gym-backend/): Start the backend with:
+   ```sh
+    cd ../gym-backend && pnpm start:dev
+    ```
+   then the frontend with pnpm dev from gym-app, and open http://localhost:5173.
+
 3. Open `http://localhost:5173`. The page checks `GET /api/v1/health` and
    `GET /api/v1/health/ready`. Vite proxies `/api` to `http://localhost:3000`.
 
 The backend API docs are available at `http://localhost:3000/api/docs`.
+
+## Technology stack
+
+See [the stack documentation](docs/STACK.md) for the frontend and backend
+technologies, their rationale, and decisions that are still open.
+
+See the [frontend structure guide](docs/FRONTEND_STRUCTURE.md) for component
+organization and contribution conventions.
 
 ## API configuration
 

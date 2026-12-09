@@ -1,22 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
+import { apiDocsUrl, endpointIsAvailable } from './api/client'
 import './App.css'
 
 type CheckStatus = 'checking' | 'connected' | 'unavailable' | 'unknown'
-
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
-const apiDocsUrl = apiBaseUrl ? `${apiBaseUrl}/api/docs` : '/api/docs'
-
-async function endpointIsAvailable(path: string): Promise<boolean> {
-  try {
-    const response = await fetch(`${apiBaseUrl}/api/v1/${path}`, {
-      cache: 'no-store',
-    })
-
-    return response.ok
-  } catch {
-    return false
-  }
-}
 
 function StatusRow({
   label,
@@ -65,8 +51,8 @@ function App() {
 
     async function checkConnections() {
       const [apiAvailable, databaseAvailable] = await Promise.all([
-        endpointIsAvailable('health'),
-        endpointIsAvailable('health/ready'),
+        endpointIsAvailable('/api/v1/health'),
+        endpointIsAvailable('/api/v1/health/ready'),
       ])
 
       if (!isCurrent) {
