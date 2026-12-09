@@ -10,6 +10,14 @@ The existing [gym landing app](https://github.com/cargarn/gym-landing-app/)
 can serve as the public-facing landing page for this product. This repository
 will focus on the member and trainer experience.
 
+## Shared product requirements
+
+See [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md) for the
+current cross-repository direction on platform roles, gyms, trainers, users,
+guest access, and Normal/Premium tiers. That document distinguishes confirmed
+requirements from open decisions. The one-gym MVP below is a possible launch
+scope, not a decision to make the platform single-tenant.
+
 ## Product goals
 
 - Let members access their current workout and nutrition plans wherever they
@@ -157,16 +165,20 @@ if platform or deployment requirements call for it.
 - The backend has an initial NestJS scaffold, a liveness endpoint, and OpenAPI
   docs. Local PostgreSQL 17 is running, and an initial Prisma migration and
   local test-data seed are in place. NestJS connects to PostgreSQL through
-  Prisma and exposes a database readiness check; domain API endpoints are still
-  pending.
-- Authentication and the detailed API contract remain to be decided.
+  Prisma and exposes a database readiness check. Google sign-in, cookie
+  sessions, SuperAdmin gym/tier operations, and standalone workout-routine
+  endpoints now provide the first domain API foundation; trainer-assignment
+  APIs remain pending.
+- The initial authentication transport is chosen. Broader authorization
+  policies, guest-to-account migration, and the remaining API contract are
+  still to be defined.
 
 ## First milestones
 
 1. Define member, trainer, and gym administrator journeys, including plan
    assignment, workout completion, and plan-change requests.
-2. Decide the web stack and backend authentication, API contract, and data
-   ownership across the two repositories.
+2. Finalize authorization policies, account-data ownership and the remaining
+   API contract across the two repositories.
 3. Design the core workout, nutrition, member, and trainer data concepts.
 4. Build the end-to-end MVP: gym administrator configures the gym; trainer
    assigns workout and nutrition plans; member views both, records workout

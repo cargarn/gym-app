@@ -36,6 +36,9 @@ technologies, their rationale, and decisions that are still open.
 See the [frontend structure guide](docs/FRONTEND_STRUCTURE.md) for component
 organization and contribution conventions.
 
+See the [shared product requirements](docs/PRODUCT_REQUIREMENTS.md) for the
+cross-frontend/backend direction on roles, gyms, accounts, and user tiers.
+
 ## API configuration
 
 For local development, leave `VITE_API_BASE_URL` empty to use the Vite proxy.

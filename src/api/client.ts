@@ -7,7 +7,8 @@ export const apiDocsUrl = apiBaseUrl ? `${apiBaseUrl}/api/docs` : '/api/docs'
 
 const api = createClient<paths>({
   baseUrl: apiBaseUrl,
-  fetch: (request) => fetch(request, { cache: 'no-store' }),
+  fetch: (request) =>
+    fetch(request, { cache: 'no-store', credentials: 'include' }),
 })
 
 export async function endpointIsAvailable(

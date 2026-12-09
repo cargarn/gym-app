@@ -1,6 +1,76 @@
 {
   "openapi": "3.0.0",
   "paths": {
+    "/api/v1/admin/gyms": {
+      "post": {
+        "operationId": "AdminController_createGym",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/users/{userId}/tier": {
+      "patch": {
+        "operationId": "AdminController_setUserTier",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/auth/google": {
+      "post": {
+        "operationId": "AuthController_signInWithGoogle",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_getCurrentUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_signOut",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "HealthController_getHealth",
@@ -50,6 +120,46 @@
         "summary": "Check API and database readiness",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/workout-plans/mine": {
+      "get": {
+        "operationId": "PersonalWorkoutsController_listOwnWorkouts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "personal-workouts"
+        ]
+      },
+      "post": {
+        "operationId": "PersonalWorkoutsController_createOwnWorkout",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "personal-workouts"
+        ]
+      }
+    },
+    "/api/v1/workout-plans/{planId}/sessions/{sessionId}/completions": {
+      "post": {
+        "operationId": "PersonalWorkoutsController_completeOwnSession",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "personal-workouts"
         ]
       }
     }

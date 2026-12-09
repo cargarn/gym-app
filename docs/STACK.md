@@ -23,8 +23,9 @@ database credentials.
 
 The current implementation is intentionally an initial slice: the frontend
 checks API and database availability. The backend exposes health checks and
-API documentation and has an initial domain schema. Product screens and
-endpoints are still to be built.
+API documentation, Google sign-in with cookie sessions, SuperAdmin gym/tier
+operations, and standalone workout-routine endpoints. Trainer-assigned
+workout/nutrition APIs and the product screens are still to be built.
 
 ## Frontend
 
@@ -108,7 +109,9 @@ frontend builds do not require a running API.
 
 ## Open decisions
 
-Authentication and authorization have not yet been implemented or fully
-defined. The deployment provider and frontend libraries for routing, global
-state, or forms have not been selected here either. They are not considered
-part of the current stack until they are chosen and added to the project.
+Google sign-in and the initial session/role foundation are implemented.
+Further authorization policies, guest-to-account migration, and trainer/gym
+administration APIs remain open. The deployment provider and frontend
+libraries for routing, global state, or forms have not been selected here
+either. They are not considered part of the current stack until they are
+chosen and added to the project.

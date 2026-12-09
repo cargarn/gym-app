@@ -3,6 +3,9 @@
 Use this guide when adding frontend features. It applies to human contributors
 and AI coding agents.
 
+For role, account, gym, trainer, or tier behavior, first consult the
+[shared product requirements](PRODUCT_REQUIREMENTS.md).
+
 ## Component folders
 
 Every React component should live in its own folder. Keep the implementation,
@@ -70,6 +73,22 @@ module.
   default.
 - Use the typed API client in `src/api/client.ts`. Do not call backend
   endpoints with ad hoc `fetch` calls or hard-code API response types.
+
+## Backend context
+
+The API is a separate project:
+[`cargarn/gym-backend`](https://github.com/cargarn/gym-backend/). Its
+[README](https://github.com/cargarn/gym-backend/blob/main/README.md) explains
+local setup and backend conventions. Consult the backend
+[Prisma schema](https://github.com/cargarn/gym-backend/blob/main/prisma/schema.prisma)
+for persistence and domain models; use this repository's
+[OpenAPI snapshot](../src/api/openapi.json) for the frontend contract.
+
+If both repositories are cloned side by side, the backend may be available at
+`../gym-backend`. The frontend should rely on the documented API contract
+rather than assuming access to backend implementation details. When an API
+change is needed, describe the required contract change and keep the frontend
+snapshot and generated types in sync.
 
 ## Current codebase
 
