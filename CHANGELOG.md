@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-12
+
+- fix: deploy folder (4f1b8d7)
+- chore: sync version and changelog for 1.0.1 (65afbfa)
+
 ## 1.0.1 - 2026-12-12
 
 - fix: added enviroment missing (56f8e51)
@@ -13,4 +18,5 @@
 - docs: added documentation (ef234e5)
 - feat: Initial commit (0c33f6b)
 - Initial commit (3d9ce08)
+
 
