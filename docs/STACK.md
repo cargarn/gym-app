@@ -9,7 +9,7 @@ repositories and communicate over HTTP.
 
 ```text
 Browser
-  └─ React + TypeScript + CSS
+  └─ React + TypeScript + Material UI
        └─ HTTP /api/v1
             └─ NestJS API
                  └─ Prisma
@@ -21,11 +21,13 @@ deployment, `VITE_API_BASE_URL` configures the API origin. Variables prefixed
 with `VITE_` are included in browser code; they must not contain secrets or
 database credentials.
 
-The current implementation is intentionally an initial slice: the frontend
-checks API and database availability. The backend exposes health checks and
-API documentation, Google sign-in with cookie sessions, SuperAdmin gym/tier
-operations, and standalone workout-routine endpoints. Trainer-assigned
-workout/nutrition APIs and the product screens are still to be built.
+The frontend currently provides a SuperAdmin control panel for reviewing
+users and gyms, creating gyms, changing user tiers, and inviting gym accounts.
+The backend exposes health checks and API documentation, password sign-in for
+the manually provisioned SuperAdmin, optional Google sign-in for individual
+accounts, one-time account invitations, administration APIs, and standalone
+workout-routine endpoints. Trainer-assigned workout/nutrition APIs and
+member/trainer product screens are still to be built.
 
 ## Frontend
 
@@ -34,7 +36,8 @@ workout/nutrition APIs and the product screens are still to be built.
 | **React 18** and **React DOM** | Build the interface from reusable components and render it in the browser. This provides a suitable foundation for separate member, trainer, and administrator experiences. |
 | **TypeScript 5** | Adds static types to JavaScript. It helps catch incompatibilities as the interface evolves and supports maintaining the API contract. |
 | **Vite 4** and `@vitejs/plugin-react` | Provide the development server and produce static production assets. The development server also proxies local `/api` requests, so the frontend does not need to hard-code the local backend origin in requests. |
-| **CSS** | Styles are written directly in CSS. The current interface does not depend on a CSS framework or component library, keeping the stack small while the product is taking shape. |
+| **Material UI 9** (`@mui/material`) | Supplies accessible, responsive React components for the administration interface, reducing bespoke UI code and giving future pages a consistent component vocabulary. Emotion provides its styling engine, and the shared theme centralizes foundational styles. |
+| **i18next** and **react-i18next** | Keep interface copy in English and Spanish locale dictionaries and provide language switching without embedding translated text in UI components. |
 | **OpenAPI Fetch** (`openapi-fetch`) | Calls API endpoints using generated OpenAPI types. Paths and methods are checked by TypeScript; response bodies remain `unknown` until the backend documents their schemas. |
 | **OpenAPI TypeScript** (`openapi-typescript`) | Generates frontend TypeScript types from the backend's OpenAPI document instead of maintaining a second handwritten API type definition. |
 | **pnpm** | Installs dependencies and maintains `pnpm-lock.yaml` for reproducible installs. It is the package manager used by both repositories. |
@@ -109,9 +112,10 @@ frontend builds do not require a running API.
 
 ## Open decisions
 
-Google sign-in and the initial session/role foundation are implemented.
-Further authorization policies, guest-to-account migration, and trainer/gym
-administration APIs remain open. The deployment provider and frontend
-libraries for routing, global state, or forms have not been selected here
-either. They are not considered part of the current stack until they are
-chosen and added to the project.
+Password-based SuperAdmin access, invitation-based gym account provisioning,
+optional Google sign-in, and the initial session/role foundation are
+implemented. Further authorization policies, guest-to-account migration, and
+trainer/gym administration experiences remain open. The deployment provider
+and frontend libraries for routing, global state, or forms have not been
+selected here either. They are not considered part of the current stack until
+they are chosen and added to the project.

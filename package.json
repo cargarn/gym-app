@@ -7,14 +7,20 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "preview": "vite preview",
     "api:update": "node scripts/api-contract.mjs update && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
     "api:check": "node scripts/api-contract.mjs check"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "i18next": "^27.2.11",
     "openapi-fetch": "^0.17.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-i18next": "^18.0.3"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
@@ -23,6 +29,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "openapi-typescript": "^7.13.0",
     "oxlint": "^1.94.0",
+    "prettier": "^3.10.2",
     "typescript": "~5.9.3",
     "vite": "^4.5.14"
   }

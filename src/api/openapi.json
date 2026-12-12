@@ -1,12 +1,616 @@
 {
+  "components": {
+    "schemas": {
+      "AcceptInvitationDto": {
+        "properties": {
+          "password": {
+            "maxLength": 128,
+            "minLength": 12,
+            "type": "string"
+          },
+          "token": {
+            "maxLength": 128,
+            "minLength": 32,
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "password"
+        ],
+        "type": "object"
+      },
+      "AccountInvitationResponseDto": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "gymId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "gymName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "GYM_ADMIN",
+              "TRAINER",
+              "MEMBER"
+            ],
+            "type": "string"
+          },
+          "token": {
+            "description": "One-time invitation secret. Only returned when created.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "displayName",
+          "gymId",
+          "gymName",
+          "role",
+          "expiresAt",
+          "token"
+        ],
+        "type": "object"
+      },
+      "AccountProvisionResponseDto": {
+        "properties": {
+          "accountAlreadyExists": {
+            "type": "boolean"
+          },
+          "invitation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountInvitationResponseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "accountAlreadyExists",
+          "invitation"
+        ],
+        "type": "object"
+      },
+      "AdminGymResponseDto": {
+        "properties": {
+          "brandName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "defaultWeightUnit": {
+            "enum": [
+              "KG",
+              "LB"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "logoUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "membershipCount": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "brandName",
+          "logoUrl",
+          "defaultWeightUnit"
+        ],
+        "type": "object"
+      },
+      "AdminUserMembershipResponseDto": {
+        "properties": {
+          "gymId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "gymName": {
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "enum": [
+                "GYM_ADMIN",
+                "TRAINER",
+                "MEMBER"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "gymId",
+          "gymName",
+          "roles"
+        ],
+        "type": "object"
+      },
+      "AdminUserResponseDto": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "memberships": {
+            "items": {
+              "$ref": "#/components/schemas/AdminUserMembershipResponseDto"
+            },
+            "type": "array"
+          },
+          "platformRoles": {
+            "items": {
+              "enum": [
+                "SUPER_ADMIN"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tier": {
+            "enum": [
+              "NORMAL",
+              "PREMIUM"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "displayName",
+          "tier",
+          "platformRoles",
+          "memberships"
+        ],
+        "type": "object"
+      },
+      "AdminUserTierResponseDto": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              "NORMAL",
+              "PREMIUM"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "displayName",
+          "tier"
+        ],
+        "type": "object"
+      },
+      "AuthenticatedMembershipResponseDto": {
+        "properties": {
+          "gymId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "enum": [
+                "GYM_ADMIN",
+                "TRAINER",
+                "MEMBER"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "gymId",
+          "roles"
+        ],
+        "type": "object"
+      },
+      "AuthenticatedUserEnvelopeResponseDto": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/AuthenticatedUserResponseDto"
+          }
+        },
+        "required": [
+          "user"
+        ],
+        "type": "object"
+      },
+      "AuthenticatedUserResponseDto": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "memberships": {
+            "items": {
+              "$ref": "#/components/schemas/AuthenticatedMembershipResponseDto"
+            },
+            "type": "array"
+          },
+          "platformRoles": {
+            "items": {
+              "enum": [
+                "SUPER_ADMIN"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tier": {
+            "enum": [
+              "NORMAL",
+              "PREMIUM"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "displayName",
+          "tier",
+          "platformRoles",
+          "memberships"
+        ],
+        "type": "object"
+      },
+      "CreateAccountInvitationDto": {
+        "properties": {
+          "displayName": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "GYM_ADMIN",
+              "TRAINER",
+              "MEMBER"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "displayName",
+          "role"
+        ],
+        "type": "object"
+      },
+      "CreateGymDto": {
+        "properties": {
+          "name": {
+            "maxLength": 120,
+            "type": "string"
+          },
+          "slug": {
+            "description": "Lowercase URL-safe gym identifier.",
+            "maxLength": 80,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "slug"
+        ],
+        "type": "object"
+      },
+      "CreatePersonalWorkoutDto": {
+        "properties": {
+          "description": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "type": "string"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/CreateWorkoutSessionDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "sessions"
+        ],
+        "type": "object"
+      },
+      "CreateWorkoutExerciseDto": {
+        "properties": {
+          "instructions": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "type": "string"
+          },
+          "reps": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "sets": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "sets",
+          "reps"
+        ],
+        "type": "object"
+      },
+      "CreateWorkoutSessionDto": {
+        "properties": {
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/CreateWorkoutExerciseDto"
+            },
+            "maxItems": 30,
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 120,
+            "type": "string"
+          },
+          "notes": {
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "exercises"
+        ],
+        "type": "object"
+      },
+      "GoogleSignInDto": {
+        "properties": {
+          "idToken": {
+            "description": "Google Identity Services ID token.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idToken"
+        ],
+        "type": "object"
+      },
+      "InvitationAcceptedResponseDto": {
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "type": "object"
+      },
+      "PasswordSignInDto": {
+        "properties": {
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object"
+      },
+      "UpdateUserTierDto": {
+        "properties": {
+          "tier": {
+            "enum": [
+              "NORMAL",
+              "PREMIUM"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "tier"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "contact": {},
+    "description": "API for the gym workout and nutrition planning app.",
+    "title": "Gym Backend API",
+    "version": "1.0"
+  },
   "openapi": "3.0.0",
   "paths": {
     "/api/v1/admin/gyms": {
+      "get": {
+        "operationId": "AdminController_listGyms",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminGymResponseDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      },
       "post": {
         "operationId": "AdminController_createGym",
         "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGymDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminGymResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/gyms/{gymId}/invitations": {
+      "post": {
+        "operationId": "AdminController_inviteGymAccount",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "gymId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccountInvitationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountProvisionResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "operationId": "AdminController_listUsers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminUserResponseDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -18,9 +622,36 @@
     "/api/v1/admin/users/{userId}/tier": {
       "patch": {
         "operationId": "AdminController_setUserTier",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserTierDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserTierResponseDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -33,8 +664,25 @@
       "post": {
         "operationId": "AuthController_signInWithGoogle",
         "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleSignInDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedUserEnvelopeResponseDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -43,12 +691,29 @@
         ]
       }
     },
-    "/api/v1/auth/me": {
-      "get": {
-        "operationId": "AuthController_getCurrentUser",
+    "/api/v1/auth/invitations/accept": {
+      "post": {
+        "operationId": "AuthController_acceptInvitation",
         "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInvitationDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationAcceptedResponseDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -71,13 +736,64 @@
         ]
       }
     },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_getCurrentUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedUserEnvelopeResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/password": {
+      "post": {
+        "operationId": "AuthController_signInWithPassword",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordSignInDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedUserEnvelopeResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "HealthController_getHealth",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -86,7 +802,8 @@
                   }
                 }
               }
-            }
+            },
+            "description": ""
           }
         },
         "summary": "Check API liveness",
@@ -101,17 +818,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
             "content": {
               "application/json": {
                 "schema": {
                   "example": {
-                    "status": "ok",
-                    "database": "connected"
+                    "database": "connected",
+                    "status": "ok"
                   }
                 }
               }
-            }
+            },
+            "description": ""
           },
           "503": {
             "description": "Database is unavailable"
@@ -120,6 +837,33 @@
         "summary": "Check API and database readiness",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/workout-plans/{planId}/sessions/{sessionId}/completions": {
+      "post": {
+        "operationId": "PersonalWorkoutsController_completeOwnSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sessionId",
+            "required": true,
+            "schema": {}
+          },
+          {
+            "in": "path",
+            "name": "planId",
+            "required": true,
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "personal-workouts"
         ]
       }
     },
@@ -139,20 +883,16 @@
       "post": {
         "operationId": "PersonalWorkoutsController_createOwnWorkout",
         "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePersonalWorkoutDto"
+              }
+            }
+          },
+          "required": true
         },
-        "tags": [
-          "personal-workouts"
-        ]
-      }
-    },
-    "/api/v1/workout-plans/{planId}/sessions/{sessionId}/completions": {
-      "post": {
-        "operationId": "PersonalWorkoutsController_completeOwnSession",
-        "parameters": [],
         "responses": {
           "201": {
             "description": ""
@@ -164,15 +904,6 @@
       }
     }
   },
-  "info": {
-    "title": "Gym Backend API",
-    "description": "API for the gym workout and nutrition planning app.",
-    "version": "1.0",
-    "contact": {}
-  },
-  "tags": [],
   "servers": [],
-  "components": {
-    "schemas": {}
-  }
+  "tags": []
 }

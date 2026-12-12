@@ -142,7 +142,8 @@ The current landing app manifest uses:
 - pnpm.
 
 The initial frontend in this repository uses React 18, TypeScript 5, and Vite 4
-to align with the landing app. The landing app's other dependencies remain
+to align with the landing app, with Material UI for the interface and i18next
+for English and Spanish copy. The landing app's other dependencies remain
 references, not automatic choices for this product. Revisit the frontend stack
 if platform or deployment requirements call for it.
 
@@ -151,10 +152,12 @@ if platform or deployment requirements call for it.
 - [gym-landing-app](https://github.com/cargarn/gym-landing-app/) remains the
   public-facing landing page.
 - This repository, [gym-app](https://github.com/cargarn/gym-app/), owns the
-  responsive member and trainer web experience. Its initial screen checks the
-  API/database connection through a local Vite proxy; product pages and domain
-  API calls are still to be built. Keep any initial admin screens here,
-  separated by role and module.
+  responsive web experience. The root route is the general-user home page;
+  `/superadmin` is the separate SuperAdmin control panel. That panel can list
+  users and gyms, create gyms, update user tiers, and create gym-account
+  invitations through the typed API client. Member and trainer product screens
+  and broader administration workflows remain to be built. Keep role-specific
+  pages in their feature modules.
 - [gym-backend](https://github.com/cargarn/gym-backend/) is the separate
   backend repository. It should own business rules, persistence, and
   server-side authentication and authorization; the web app consumes its API.
@@ -163,12 +166,13 @@ if platform or deployment requirements call for it.
 - Prisma ORM has been selected, and an initial schema is defined in
   `gym-backend/prisma/schema.prisma`.
 - The backend has an initial NestJS scaffold, a liveness endpoint, and OpenAPI
-  docs. Local PostgreSQL 17 is running, and an initial Prisma migration and
-  local test-data seed are in place. NestJS connects to PostgreSQL through
-  Prisma and exposes a database readiness check. Google sign-in, cookie
-  sessions, SuperAdmin gym/tier operations, and standalone workout-routine
-  endpoints now provide the first domain API foundation; trainer-assignment
-  APIs remain pending.
+  docs. Local PostgreSQL 17 is running, and Prisma migrations and a local
+  test-data seed are in place. NestJS connects to PostgreSQL through Prisma
+  and exposes a database readiness check. Manually provisioned SuperAdmin
+  password sign-in, optional Google sign-in for individual accounts, cookie
+  sessions, gym-account invitations, SuperAdmin gym/tier operations, and
+  standalone workout-routine endpoints provide the first domain API
+  foundation; trainer-assignment APIs remain pending.
 - The initial authentication transport is chosen. Broader authorization
   policies, guest-to-account migration, and the remaining API contract are
   still to be defined.

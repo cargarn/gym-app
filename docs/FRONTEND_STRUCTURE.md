@@ -14,38 +14,48 @@ component types, public export, and tests together:
 ```text
 src/
   components/
-    ExampleComponent/
-      __tests__/
-        ExampleComponent.test.tsx
-      ExampleComponent.tsx
+    LanguageSwitcher/
+      LanguageSwitcher.tsx
       index.ts
       types.ts
-      ExampleComponent.css
-```
-
-`ExampleComponent.css` is optional; add a colocated stylesheet only when the
-component needs its own styles. Keep global resets, shared tokens, and
-application-wide styles in the existing global stylesheets.
-
-Place a component under `src/components/` when it is reusable across product
-areas. Put feature-specific components under their feature, for example:
-
-```text
-src/
-  features/
-    member/
+  Pages/
+    HomePage/
+      HomePage.tsx
+      index.ts
+      types.ts
+    InvitationAcceptancePage/
       components/
-        WorkoutPlanCard/
-          __tests__/
-          WorkoutPlanCard.tsx
+        InvitationAcceptancePanel/
+          InvitationAcceptancePanel.tsx
           index.ts
           types.ts
+      InvitationAcceptancePage.tsx
+      index.ts
+      types.ts
+    SuperAdminPage/
+      components/
+        PageSection/
+          __tests__/
+          PageSection.tsx
+          index.ts
+          types.ts
+      SuperAdminPage.tsx
+      index.ts
+      types.ts
 ```
 
-Pages and other standalone React components follow the same one-component,
-one-folder rule. Keep private helpers that are not React components in the
-component file unless they are substantial enough to warrant a separate
-module.
+Each page owns its page-specific components under its own `components/`
+folder. Every React component has its own folder containing its `.tsx`,
+`types.ts`, and `index.ts`; add a colocated `__tests__` directory for tests.
+Use Material UI components and the shared theme for layout and styling. Keep
+global resets, design tokens, and application-wide styles in the theme or
+global stylesheets.
+
+Create `src/components/` only when a component is genuinely shared between
+pages. Do not move a component there preemptively. Pages and other standalone
+React components follow the same one-component, one-folder rule. Keep private
+helpers that are not React components in the component file unless they are
+substantial enough to warrant a separate module.
 
 ## Files and types
 
@@ -67,8 +77,9 @@ module.
 - Keep components focused on presentation and user interaction. Move reusable
   behavior into hooks or feature modules instead of growing a component
   indefinitely.
-- Keep styles colocated when they belong to one component; use global styles
-  only for shared foundations such as resets, typography, and design tokens.
+- Use Material UI's `sx` prop and shared theme for component-specific styles;
+  use global styles only for shared foundations such as resets and design
+  tokens.
 - Build responsive layouts and semantic, keyboard-accessible controls by
   default.
 - Use the typed API client in `src/api/client.ts`. Do not call backend
@@ -92,11 +103,13 @@ snapshot and generated types in sync.
 
 ## Current codebase
 
-The current app is a small connection-check prototype with `App.tsx`,
-`App.css`, and `index.css`; it has not yet been migrated into feature folders.
-Keep that prototype working, and use the component-folder convention for new
-components. Refactor existing files only when needed for the feature being
-changed.
+`src/App.tsx` maps `/` to `HomePage`, `/superadmin` to `SuperAdminPage`, and
+`/invite` to `InvitationAcceptancePage`. The invitation page also accepts
+legacy `/?invite=...` links. Page-specific components live inside their
+page's `components/` directory. `LanguageSwitcher` is in `src/components/`
+because both the public and administrative pages use it. Add additional
+pages under `src/Pages/`; move components to `src/components/` only when
+multiple pages reuse them.
 
 Component tests should follow the `__tests__` convention, but a frontend test
 runner has not been selected or configured yet. Do not introduce one solely to

@@ -1,0 +1,83 @@
+name: Build changelog
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+      - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to process, for example 1.1.1
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: changelog-${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Add tag changes to changelog
+        run: node scripts/build-changelog.mjs
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+          RELEASE_NOTES_FILE: ${{ runner.temp }}/release-notes.md
+
+      - name: Commit changelog update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md package.json
+          if git diff --cached --quiet; then
+            echo "No version or changelog changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync version and changelog for ${RELEASE_TAG}"
+          git push origin HEAD:main
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+
+      - name: Append commit notes to GitHub release
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        run: |
+          marker="<!-- tag-changelog:${RELEASE_TAG} -->"
+          if ! existing_notes="$(gh release view "$RELEASE_TAG" --json body --jq .body 2>/dev/null)"; then
+            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+              echo "No existing GitHub release for ${RELEASE_TAG}; skipping release notes update."
+              exit 0
+            fi
+            exit 1
+          fi
+          if [[ "$existing_notes" == *"$marker"* ]]; then
+            echo "Release notes already include commit history."
+            exit 0
+          fi
+          {
+            if [[ -n "$existing_notes" ]]; then
+              printf '%s\n\n' "$existing_notes"
+            fi
+            cat "$RELEASE_NOTES_FILE"
+            printf '\n%s\n' "$marker"
+          } > "$RUNNER_TEMP/release-body.md"
+          gh release edit "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-body.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_NOTES_FILE: ${{ runner.temp }}/release-notes.md

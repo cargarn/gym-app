@@ -16,9 +16,10 @@ Items marked **Open** need a product decision before implementation.
   operator. The SuperAdmin can create gyms and manage data across all gyms.
 - Only the SuperAdmin can create a gym.
 - The SuperAdmin is provisioned with the backend's one-time
-  `auth:bootstrap-superadmin` command, using a verified Google account email.
+  `auth:bootstrap-superadmin` command with a manually supplied email and
+  password. SuperAdmin access uses password authentication, not Google sign-in.
 - The existing **GYM_ADMIN** role is retained as a gym-scoped membership role.
-  Its detailed capabilities remain to be defined.
+  Gym managers can invite trainers and users in their gym.
 - Access is role-based. The backend must enforce permissions; frontend role
   checks are for navigation and user experience, not a security boundary.
 - A person's gym membership is optional. A user can use the app independently
@@ -33,17 +34,25 @@ Items marked **Open** need a product decision before implementation.
 - Can create and manage gyms.
 - The bootstrap command assigns this role to one user; a database constraint
   prevents a second SuperAdmin role grant.
-- **Open:** define account recovery and how privileged access is audited. Do
-  not use a client-side setting to grant this role.
+- The SuperAdmin password is stored only as a password hash. It cannot be
+  viewed or retrieved; privileged account access is provisioned or recovered
+  through the backend bootstrap process.
+- Google sign-in must not authenticate the SuperAdmin account.
+- **Open:** define how privileged access is audited.
 
 ### Gym
 
 - A first-class organization/tenant in the platform.
 - A gym can have multiple trainers and users.
+- The SuperAdmin can create gym-scoped manager, trainer, and user accounts.
+- Gym managers can invite trainers and users in their own gym. Trainers can
+  invite users in their own gym.
+- New gym accounts are provisioned with a one-time invitation link. The
+  invitee sets their password when accepting it.
 - Gym-owned data must be scoped so ordinary users and trainers cannot access
   another gym's data.
-- **Open:** define gym invitations, membership lifecycle, and the exact
-  capabilities of the retained gym-scoped `GYM_ADMIN` role.
+- **Open:** define the email-delivery provider and membership removal or
+  suspension lifecycle.
 
 ### Trainer
 
@@ -69,10 +78,14 @@ Items marked **Open** need a product decision before implementation.
 - People can use the app without creating an account.
 - Guest progress is stored in browser `localStorage`; it is local to that
   browser and device and is not automatically backed up or synchronized.
-- Google sign-in is a supported account access option.
+- Google sign-in is an optional account access option for individual users;
+  it does not grant platform SuperAdmin access.
 - The backend validates Google ID tokens and issues an HTTP-only session
   cookie. Authenticated requests use that session; the raw session token is
   stored hashed in the backend.
+- Password-based sign-in is available for manually bootstrapped and invited
+  accounts. Passwords are never returned by APIs or displayed in admin tools;
+  administrative recovery resets them rather than revealing them.
 - Signed-in users' self-authored workout routines and completions are stored
   in the backend. Guest progress remains local.
 - **Open:** define how guest data is migrated or merged when a guest signs in.
@@ -116,7 +129,10 @@ trainer plans. `GYM_ADMIN` is retained; its capabilities are still open. The
 earlier product plan's one-gym MVP is a rollout option, not a single-tenant
 data-model requirement. Multi-gym support for the first release remains open.
 
-Google sign-in, cookie sessions, SuperAdmin bootstrap, and user-owned workout
-storage are implemented as the initial backend foundation. Trainer assignment
-and gym-administration APIs, guest-to-account migration, and the remaining
-open decisions above still need implementation or product decisions.
+Google sign-in for individual accounts, cookie sessions, password-based
+SuperAdmin access, invitation-based gym account provisioning, initial gym/user
+listing and tier operations, and user-owned workout storage are implemented.
+Full gym editing,
+membership administration, trainer assignment, guest-to-account migration,
+and the remaining open decisions above still need implementation or product
+decisions.
