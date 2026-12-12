@@ -42,4 +42,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: dist/
-          server-dir: /app/public_html/
+          server-dir: /public_html/app/public_html/
