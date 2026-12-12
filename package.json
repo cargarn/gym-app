@@ -20,6 +20,7 @@
     "openapi-fetch": "^0.17.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-helmet-async": "^3.2.0",
     "react-i18next": "^18.0.3"
   },
   "devDependencies": {

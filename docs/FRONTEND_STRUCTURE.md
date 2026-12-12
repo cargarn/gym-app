@@ -73,7 +73,9 @@ substantial enough to warrant a separate module.
 
 ## Component conventions
 
-- Prefer named function components with explicitly typed props.
+- Declare components as `const ComponentName: FC<Props> = (...) => { ... };`
+  and default-export them. Use the component's props type when props are
+  present; prop-less components can use `FC`.
 - Keep components focused on presentation and user interaction. Move reusable
   behavior into hooks or feature modules instead of growing a component
   indefinitely.

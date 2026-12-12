@@ -1,0 +1,183 @@
+import type en from './en';
+
+type LocaleShape<T> = {
+  [Key in keyof T]: T[Key] extends string ? string : LocaleShape<T[Key]>;
+};
+
+const es: LocaleShape<typeof en> = {
+  app: {
+    title: 'Gym App | SuperAdmin',
+    description: 'Panel de administración de la plataforma Gym App.',
+  },
+  language: {
+    label: 'Elegir idioma',
+    english: 'Inglés',
+    spanish: 'Español',
+  },
+  header: {
+    homeLabel: 'Inicio de Gym App',
+    brandName: 'gym app',
+    controlRoom: 'PANEL DE CONTROL',
+    platformAdmin: 'ADMINISTRACIÓN DE PLATAFORMA',
+    superAdmin: 'SuperAdmin',
+    signOut: 'Cerrar sesión',
+  },
+  home: {
+    title: 'Gym App | Entrenamiento',
+    description:
+      'Un espacio de entrenamiento personal, tanto para quienes entrenan por su cuenta como en un gimnasio.',
+    eyebrow: 'ENTRENA A TU MANERA',
+    heading: 'Crea una rutina de entrenamiento que encaje contigo.',
+    independentTitle: 'Entrena por tu cuenta',
+    independentDescription:
+      'Entrena a tu ritmo, con o sin pertenecer a un gimnasio.',
+    gymTitle: 'Entrena con tu gimnasio',
+    gymDescription:
+      'Sigue los planes creados para ti por tu gimnasio o entrenador.',
+    progressTitle: 'Crea constancia',
+    progressDescription:
+      'Avanza poco a poco, una sesión de entrenamiento cada vez.',
+  },
+  auth: {
+    eyebrow: 'ACCESO A LA PLATAFORMA',
+    heading: 'Todos los gimnasios, bajo control.',
+    description:
+      'Inicia sesión con la cuenta de administrador de plataforma provisionada manualmente.',
+    cardLabel: 'ACCESO SUPERADMIN',
+    cardHeading: 'Iniciar sesión con correo',
+    cardDescription:
+      'Solo la cuenta SuperAdmin provisionada manualmente puede acceder a este panel.',
+    email: 'Correo electrónico',
+    password: 'Contraseña',
+    submit: 'Iniciar sesión',
+    signingIn: 'Iniciando sesión…',
+  },
+  access: {
+    deniedEyebrow: 'ACCESO DENEGADO',
+    deniedHeading: 'Esta cuenta no es SuperAdmin de la plataforma.',
+    deniedDescription:
+      'Ser miembro de un gimnasio o tener Premium no concede acceso a la plataforma.',
+  },
+  errors: {
+    requestFailed: '{{action}} falló con el estado {{status}}.',
+    checkingSession: 'Comprobando la sesión actual',
+    loadingGyms: 'Cargando gimnasios',
+    loadingUsers: 'Cargando usuarios',
+    emptyResponse: 'La API de administración devolvió una respuesta vacía.',
+    loadPage: 'No se pudo cargar la página de administración.',
+    serviceUnavailableEyebrow: 'SERVICIO NO DISPONIBLE',
+    loadPageHeading: 'No se pudo cargar el panel de control.',
+    signIn: 'Inicio de sesión',
+    signInFailed: 'No se pudo iniciar sesión.',
+    invitation: 'Creación de la invitación',
+    invitationFailed: 'No se pudo crear la invitación.',
+    invitationAccepted: 'Aceptación de la invitación',
+    invitationAcceptFailed: 'No se pudo aceptar la invitación.',
+    invitationPasswordMismatch: 'Las contraseñas no coinciden.',
+    copyInvitation: 'No se pudo copiar el enlace de invitación.',
+    createGym: 'Creación del gimnasio',
+    createGymFailed: 'No se pudo crear el gimnasio.',
+    updateTier: 'Actualización del nivel del usuario',
+    updateTierFailed: 'No se pudo actualizar el nivel del usuario.',
+    signOut: 'Cierre de sesión',
+  },
+  actions: {
+    retry: 'Reintentar',
+    createGym: 'Crear gimnasio',
+    save: 'Guardar',
+    check: 'Comprobar',
+  },
+  overview: {
+    eyebrow: 'RESUMEN DE LA PLATAFORMA',
+    heading: 'Panel de control SuperAdmin',
+    description: 'Administra los gimnasios y los niveles de las cuentas.',
+    apiReference: 'Referencia de la API',
+    totalsLabel: 'Totales de la plataforma',
+    registeredUsers: 'Usuarios registrados',
+    registeredUsersDescription: 'Cuentas con perfil en el backend',
+    gyms: 'Gimnasios',
+    gymsDescription: 'Organizaciones de la plataforma',
+    premiumUsers: 'Usuarios Premium',
+    premiumUsersDescription: 'Nivel asignado manualmente',
+  },
+  gyms: {
+    eyebrow: 'ORGANIZACIONES',
+    title: 'Gimnasios',
+    nameLabel: 'Nombre del gimnasio',
+    namePlaceholder: 'Nombre gimnasio',
+    slugLabel: 'Identificador URL',
+    slugPlaceholder: 'nombre-gimnasio',
+    empty: 'Todavía no se ha creado ningún gimnasio.',
+    memberSingular: '{{count}} miembro',
+    memberPlural: '{{count}} miembros',
+  },
+  invitations: {
+    eyebrow: 'ACCESO A CUENTAS',
+    title: 'Invitar a una cuenta del gimnasio',
+    gym: 'Gimnasio',
+    email: 'Correo electrónico',
+    displayName: 'Nombre completo',
+    role: 'Rol',
+    gymAdmin: 'Responsable del gimnasio',
+    trainer: 'Entrenador',
+    member: 'Miembro',
+    create: 'Crear invitación',
+    inviteLink: 'Enlace de invitación de un solo uso',
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Enlace de invitación copiado.',
+    accountAssigned: 'La cuenta existente se ha añadido al gimnasio.',
+    emptyGyms: 'Crea un gimnasio antes de invitar a una cuenta.',
+  },
+  invitationAcceptance: {
+    pageTitle: 'Gym App | Aceptar invitación',
+    eyebrow: 'INVITACIÓN DE CUENTA',
+    heading: 'Crea tu contraseña',
+    description: 'Elige una contraseña para terminar de crear tu cuenta.',
+    password: 'Contraseña',
+    passwordRequirements: 'Usa entre 12 y 128 caracteres.',
+    confirmPassword: 'Confirmar contraseña',
+    submit: 'Aceptar invitación',
+    submitting: 'Aceptando…',
+    accepted: 'Invitación aceptada. Ya puedes iniciar sesión.',
+    missingToken: 'Falta el token en este enlace de invitación.',
+  },
+  users: {
+    eyebrow: 'CUENTAS',
+    title: 'Usuarios',
+    searchLabel: 'Buscar usuarios',
+    searchPlaceholder: 'Buscar por nombre o correo',
+    account: 'Cuenta',
+    gymAccess: 'Acceso a gimnasio',
+    tier: 'Nivel',
+    saveTier: 'Guardar nivel',
+    saveTierLabel: 'Guardar nivel de {{email}}',
+    tierLabel: 'Nivel de {{email}}',
+    normal: 'Normal',
+    premium: 'Premium',
+    independent: 'Independiente',
+    noMatches: 'No hay usuarios que coincidan.',
+  },
+  security: {
+    note: 'Este panel ofrece acciones administrativas específicas, no edición directa de la base de datos. La cuenta SuperAdmin se provisiona manualmente; los usuarios invitados crean su contraseña mediante un enlace de un solo uso. Las contraseñas nunca están disponibles en texto claro.',
+  },
+  service: {
+    api: 'API',
+    database: 'Base de datos',
+    checking: 'comprobando',
+    connected: 'conectado',
+    unavailable: 'no disponible',
+    unknown: 'desconocido',
+  },
+  feedback: {
+    gymCreated: 'Gimnasio creado.',
+    tierUpdated: 'Nivel de usuario actualizado.',
+  },
+  page: {
+    checkingAccess: 'Comprobando el acceso de SuperAdmin…',
+  },
+  footer: {
+    platformAdministration: 'Gym App · Administración de la plataforma',
+  },
+};
+
+export default es;
