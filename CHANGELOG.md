@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-12
+
+- fix: added enviroment missing (56f8e51)
+- chore: sync version and changelog for 1.0.0 (f843481)
+
 ## 1.0.0 - 2026-12-12
 
 - feat: Added SuperAdmin page with git actions (50df08d)
@@ -8,3 +13,4 @@
 - docs: added documentation (ef234e5)
 - feat: Initial commit (0c33f6b)
 - Initial commit (3d9ce08)
+
