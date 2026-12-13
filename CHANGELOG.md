@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 - 2026-12-12
+
+- fix: deploy folder (78a5bb3)
+- chore: sync version and changelog for 1.0.4 (d18a2ce)
+
 ## 1.0.4 - 2026-12-12
 
 - fix: deploy folder (816bd21)
@@ -29,6 +34,7 @@
 - docs: added documentation (ef234e5)
 - feat: Initial commit (0c33f6b)
 - Initial commit (3d9ce08)
+
 
 
 
