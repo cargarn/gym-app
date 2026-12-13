@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8 - 2026-12-13
+
+- Merge branch 'main' of github.com:cargarn/gym-app (ed51718)
+- fix: missing htaccess file (71ca3f7)
+- chore: sync version and changelog for 1.0.7 (968de11)
+
 ## 1.0.7 - 2026-12-13
 
 - fix: deploy folder (ddcee10)
@@ -45,6 +51,7 @@
 - docs: added documentation (ef234e5)
 - feat: Initial commit (0c33f6b)
 - Initial commit (3d9ce08)
+
 
 
 
