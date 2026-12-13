@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7 - 2026-12-13
+
+- fix: deploy folder (ddcee10)
+- chore: sync version and changelog for 1.0.6 (7f83064)
+
 ## 1.0.6 - 2026-12-13
 
 - Merge branch 'main' of github.com:cargarn/gym-app (57c8e1c)
@@ -40,6 +45,7 @@
 - docs: added documentation (ef234e5)
 - feat: Initial commit (0c33f6b)
 - Initial commit (3d9ce08)
+
 
 
 
